@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  cli-environment:
+    build: .
+    container_name: kucingoren-cli-box
+    volumes:
+      - ../:/workspace/shared
+    stdin_open: true
+    tty: true
+    command: bash
