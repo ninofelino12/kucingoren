@@ -1,12 +1,12 @@
 # Use official Node.js LTS image as base (Node includes npm)
-FROM node:20-slim
+FROM node:20-alpine
 
-# Install system dependencies (curl, git, bash, sudo, etc.)
-RUN apt-get update && apt-get install -y \
+# Install system dependencies (curl, git, su, etc.)
+RUN apk update && apk add --no-cache \
     curl \
     git \
-    sudo \
-    && rm -rf /var/lib/apt/lists/*
+    su \
+    && rm -rf /var/cache/apk/*
 
 # Set working directory inside container
 WORKDIR /workspace
